@@ -31,21 +31,21 @@
 ## 1.2 模板的细节改进
 * 模板的右尖括号
   * C++11之前是不允许两个右尖括号出现的，会被认为是右移操作符，所以需要中间加个空格进行分割，避免发生编译错误。
-`int main() {
-   std::vector<std::vector<int>> a; // error
-   std::vector<std::vector<int> > b; // ok
-}
-// 但是现在可以了`
+``int main() {`
+   `std::vector<std::vector<int>> a; // error`
+   `std::vector<std::vector<int> > b; // ok`
+`}`
+`// 但是现在可以了``
 
 
 * 模板的别名
   * C++11引入了using，可以轻松的定义别名，而不是使用繁琐的typedef。
 
-typedef std::vector<std::vector<int>> vvi; // before c++11
-using vvi = std::vector<std::vector<int>>; // c++11
+`typedef std::vector<std::vector<int>> vvi; // before c++11`
+`using vvi = std::vector<std::vector<int>>; // c++11`
 
-typedef void (*func)(int, int); // 
-using func = void (*)(int, int); // 
+`typedef void (*func)(int, int); // `
+`using func = void (*)(int, int); // `
 
 * 函数模板的默认模板参数
 
@@ -53,29 +53,29 @@ using func = void (*)(int, int); //
 
   * 类模板的默认模板参数必须从右往左定义，而函数模板则没有这个限制。
 
-template <typename R, typename U=int>
-R func1(U val) {
-   return val;
-}
+`template <typename R, typename U=int>`
+`R func1(U val) {`
+   `return val;`
+`}`
  
  
-template <typename R=int, typename U>
-R func2(U val) {
-   return val;
-}
+`template <typename R=int, typename U>`
+`R func2(U val) {`
+   `return val;`
+`}`
  
  
-int main() {
-   cout << func1<int, double>(99.9) << endl; // 99
-   cout << func1<double, double>(99.9) << endl; // 99.9
-   cout << func1<double>(99.9) << endl; // 99.9
-  cout << func1<int>(99.9) << endl; // 99
-   cout << func2<int, double>(99.9) << endl; // 99
-   cout << func1<double, double>(99.9) << endl; // 99.9
-   cout << func2<double>(99.9) << endl; // 99.9
-   cout << func2<int>(99.9) << endl; // 99
-   return 0;
-}
+`int main() {`
+   `cout << func1<int, double>(99.9) << endl; // 99`
+   `cout << func1<double, double>(99.9) << endl; // 99.9`
+   `cout << func1<double>(99.9) << endl; // 99.9`
+  `cout << func1<int>(99.9) << endl; // 99`
+   `cout << func2<int, double>(99.9) << endl; // 99`
+   `cout << func1<double, double>(99.9) << endl; // 99.9`
+   `cout << func2<double>(99.9) << endl; // 99.9`
+   `cout << func2<int>(99.9) << endl; // 99`
+   `return 0;`
+`}`
 ## 1.3 列表初始化
 
 * 统一的初始化方法
@@ -337,7 +337,7 @@ auto f2 = [] { return 1 ; };`
 `auto f1 = [=]() mutable { return a++;};`
 * 没有捕获变量的lambda表达式可以直接转换为函数指针
 
-###【参考】
+### 【参考】
 1.[【csdn：lambda】](https://blog.csdn.net/toby54king/article/details/105127327?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165301690016782391817484%2522%252C%2522scm%2522%253A%252220140713.130102334..%2522%257D&request_id=165301690016782391817484&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~sobaiduend~default-1-105127327-null-null.142^v10^control,157^v4^control&utm_term=c%2B%2B+lambda%E8%A1%A8%E8%BE%BE%E5%BC%8F&spm=1018.2226.3001.4187)
 
 ## 1.7 tupe元组
